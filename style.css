@@ -1,0 +1,307 @@
+/* SHIN EXALTED — a dark, technological screen: a dusk behind, a CRT tube in front. */
+
+:root {
+  --ink: #05070a;
+  --phosphor: #e9f3f2;
+  --dim: #7f9a9c;
+  --cyan: #59e3ff;
+  --amber: #ffb347;
+  --font: "Silkscreen", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--ink);
+  color: var(--phosphor);
+  font-family: var(--font);
+  font-weight: 700;
+}
+
+body {
+  overflow-x: hidden;
+  -webkit-font-smoothing: none;
+}
+
+/* ── the sky ──────────────────────────────────────────────────────────── */
+/* A dusk with no edges, alive like a lava lamp: a diagonal wash from a deep green night (top left)
+   down to the last of the sun (bottom right), and over it a few soft pools of colour (.blob) that
+   drift, swell and shrink very slowly, each on a clock of its own, so the light never settles the
+   same way twice; a fine grain over all of it, like film. */
+.sky {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background: linear-gradient(158deg, #030807 0%, #08150f 28%, #142219 46%, #2c2a1e 62%, #5a3523 78%, #8d4727 92%, #a5532a 100%);
+}
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(50px);
+  will-change: transform;
+}
+.blob--sun   { width: 75vmax; height: 60vmax; right: -25vmax; bottom: -28vmax; background: radial-gradient(closest-side, rgba(255, 166, 74, .95), transparent); animation: lava-a 7s ease-in-out infinite alternate; }
+.blob--ember { width: 55vmax; height: 45vmax; right: 10vw; bottom: -12vmax; background: radial-gradient(closest-side, rgba(224, 100, 44, .8), transparent); animation: lava-b 9s ease-in-out infinite alternate; }
+.blob--rust  { width: 60vmax; height: 48vmax; left: -18vmax; bottom: -20vmax; background: radial-gradient(closest-side, rgba(150, 66, 34, .7), transparent); animation: lava-c 6s ease-in-out infinite alternate; }
+.blob--moss  { width: 62vmax; height: 52vmax; right: -12vmax; top: -10vmax; background: radial-gradient(closest-side, rgba(44, 100, 74, .8), transparent); animation: lava-d 10s ease-in-out infinite alternate; }
+.blob--night { width: 70vmax; height: 60vmax; left: -22vmax; top: -24vmax; background: radial-gradient(closest-side, rgba(6, 28, 24, .85), transparent); animation: lava-e 8s ease-in-out infinite alternate; }
+
+@keyframes lava-a { 0% { transform: translate(0, 0) scale(1); } 50% { transform: translate(-30vw, -20vh) scale(1.3); } 100% { transform: translate(-10vw, -36vh) scale(.8); } }
+@keyframes lava-b { 0% { transform: translate(0, 0) scale(1); } 50% { transform: translate(-40vw, -26vh) scale(.75); } 100% { transform: translate(22vw, -12vh) scale(1.35); } }
+@keyframes lava-c { 0% { transform: translate(0, 0) scale(1); } 50% { transform: translate(34vw, -24vh) scale(1.35); } 100% { transform: translate(10vw, 6vh) scale(.85); } }
+@keyframes lava-d { 0% { transform: translate(0, 0) scale(1); } 50% { transform: translate(-36vw, 24vh) scale(.78); } 100% { transform: translate(-10vw, 36vh) scale(1.18); } }
+@keyframes lava-e { 0% { transform: translate(0, 0) scale(1); } 50% { transform: translate(30vw, 22vh) scale(1.28); } 100% { transform: translate(44vw, -8vh) scale(.85); } }
+
+.sky::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: .07;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ── the content ──────────────────────────────────────────────────────── */
+.screen {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: 1fr auto auto 1fr;
+  justify-items: center;
+  align-items: center;
+  gap: clamp(18px, 3vh, 32px);
+  padding: clamp(28px, 6vh, 64px) 16px;
+  text-align: center;
+}
+
+.masthead { align-self: end; width: 100%; }
+
+.screen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse 62% 58% at 50% 50%, rgba(5, 7, 10, .5), transparent 78%);
+}
+
+.logo { margin: 0; }
+.logo img {
+  display: block;
+  width: min(820px, 92vw);
+  height: auto;
+  margin: 0 auto;
+  /* the beam's colours not quite converging, and the phosphor's glow */
+  filter:
+    drop-shadow(1px 0 0 rgba(255, 63, 142, .28))
+    drop-shadow(-1px 0 0 rgba(89, 227, 255, .28))
+    drop-shadow(0 0 10px rgba(160, 240, 255, .16));
+}
+.logo.is-glitching img { animation: glitch .18s steps(2) 1; }
+
+/* the avatar, round, in a ring of phosphor; the tube over the page scans it like the rest */
+.avatar {
+  display: block;
+  width: clamp(96px, 14vw, 140px);
+  height: auto;
+  aspect-ratio: 1;
+  margin: clamp(36px, 7vh, 64px) auto 0;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid rgba(233, 243, 242, .35);
+  box-shadow: 0 0 0 4px rgba(5, 7, 10, .7);
+  /* the screen's colour cast: a little cooler, like a picture on a monitor */
+  filter: contrast(1.04) saturate(.85);
+}
+
+.tagline {
+  margin: clamp(10px, 2vh, 20px) 0 0;
+  font-size: 16px;
+  letter-spacing: .02em;
+  color: var(--dim);
+}
+.cursor { color: var(--dim); animation: blink 1.2s steps(1) infinite; }
+
+/* ── the links: a terminal's menu ─────────────────────────────────────── */
+.links {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  width: min(640px, 100%);
+  /* air between the avatar and the menu */
+  margin-top: clamp(8px, 2vh, 20px);
+}
+.links a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 10px;
+  color: var(--phosphor);
+  text-decoration: none;
+  font-size: 16px;
+  letter-spacing: .04em;
+  border: 1px solid rgba(233, 243, 242, .2);
+  background: rgba(5, 7, 10, .6);
+  transition: color .12s steps(2), border-color .12s steps(2), background .12s steps(2);
+}
+
+/* each network lights up in its own colour: --brand fills the button (a colour or a gradient),
+   --brand-edge draws its border and corner brackets, --brand-ink writes on it */
+.links a {
+  --brand: var(--cyan);
+  --brand-edge: var(--cyan);
+  --brand-ink: var(--ink);
+}
+.links a.link--instagram {
+  --brand: linear-gradient(45deg, #feda75, #fa7e1e 25%, #d62976 50%, #962fbf 75%, #4f5bd5);
+  --brand-edge: #d62976;
+  --brand-ink: #fff;
+}
+.links a.link--x { --brand: #f2f2f2; --brand-edge: #f2f2f2; --brand-ink: #000; }
+.links a.link--bluesky { --brand: #1185fe; --brand-edge: #1185fe; --brand-ink: #fff; }
+.links a.link--youtube { --brand: #ff0000; --brand-edge: #ff0000; --brand-ink: #fff; }
+.links a.link--tiktok {
+  --brand: linear-gradient(90deg, #25f4ee, #000 45%, #000 55%, #fe2c55);
+  --brand-edge: #fe2c55;
+  --brand-ink: #fff;
+}
+.links a.link--soundcloud { --brand: #ff5500; --brand-edge: #ff5500; --brand-ink: #fff; }
+
+/* on hover a network shows its colour on its border and its name, over a faint wash of it */
+.links a:hover,
+.links a:focus-visible {
+  color: var(--brand-edge);
+  border-color: var(--brand-edge);
+  background: rgba(5, 7, 10, .78);
+  outline: none;
+}
+.links a:hover::before,
+.links a:focus-visible::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--brand);
+  opacity: .12;
+  pointer-events: none;
+}
+
+.handle {
+  margin: 0;
+  font-size: 16px;
+  letter-spacing: .08em;
+  color: var(--dim);
+  opacity: .8;
+}
+
+/* ── coming soon ──────────────────────────────────────────────────────── */
+.soon { align-self: start; }
+.soon__text {
+  position: relative;
+  margin: clamp(8px, 2vh, 24px) 0 4px;
+  font-size: 24px;
+  letter-spacing: .16em;
+  color: var(--phosphor);
+  opacity: .88;
+}
+
+.soon__signal {
+  margin: 6px 0 0;
+  font-size: 8px;
+  letter-spacing: .2em;
+  color: var(--amber);
+  opacity: .75;
+}
+.soon__bars::after { content: "▮▮▮▯"; animation: bars 2.4s steps(1) infinite; }
+
+/* ── the tube ─────────────────────────────────────────────────────────── */
+/* The page seen through an old monitor: heavy scanlines, the phosphor's red-green-blue stripes,
+   the glass bulging (dark, rounded corners and a vignette), a faint bloom of the beam on the
+   words, a soft band of brighter scan rolling down, and the picture breathing now and then. */
+.crt {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  background:
+    /* scanlines */
+    repeating-linear-gradient(to bottom, rgba(0, 0, 0, .38) 0 1px, rgba(0, 0, 0, .08) 1px 2px, transparent 2px 3px),
+    /* the phosphor mask: red, green and blue stripes */
+    repeating-linear-gradient(to right, rgba(255, 0, 60, .07) 0 1px, rgba(0, 255, 120, .055) 1px 2px, rgba(0, 90, 255, .07) 2px 3px),
+    /* the glass: darker toward the edges, darkest in the corners */
+    radial-gradient(ellipse 75% 70% at center, transparent 55%, rgba(0, 0, 0, .35) 82%, rgba(0, 0, 0, .8) 100%);
+  box-shadow: inset 0 0 140px rgba(0, 0, 0, .85), inset 0 0 30px rgba(0, 0, 0, .9);
+  animation: flicker 5s infinite;
+}
+/* the bezel: the tube's rounded corners cut out of black */
+.crt::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 4% / 6%;
+  box-shadow: 0 0 0 60px #000, inset 0 0 18px 6px rgba(0, 0, 0, .9);
+}
+/* a band of brighter scan rolling down the glass */
+.crt::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 18vh;
+  top: -18vh;
+  background: linear-gradient(to bottom, transparent, rgba(200, 255, 230, .06), transparent);
+  animation: roll 8s linear infinite;
+}
+/* the beam blooming round what it draws, its colours not quite converging */
+.screen {
+  text-shadow:
+    1px 0 rgba(255, 40, 80, .35),
+    -1px 0 rgba(40, 220, 255, .35),
+    0 0 6px rgba(220, 255, 240, .35);
+}
+.logo img {
+  filter:
+    drop-shadow(2px 0 0 rgba(255, 63, 142, .4))
+    drop-shadow(-2px 0 0 rgba(89, 227, 255, .4))
+    drop-shadow(0 0 12px rgba(200, 255, 235, .3));
+}
+
+/* ── motion ───────────────────────────────────────────────────────────── */
+@keyframes blink { 50% { opacity: 0; } }
+@keyframes bars {
+  0% { content: "▮▯▯▯"; } 25% { content: "▮▮▯▯"; } 50% { content: "▮▮▮▯"; } 75% { content: "▮▮▮▮"; }
+}
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  32% { opacity: .94; } 33% { opacity: 1; }
+  71% { opacity: .96; } 72% { opacity: .9; } 73% { opacity: 1; }
+}
+@keyframes roll { to { top: 100vh; } }
+@keyframes glitch {
+  0% { transform: translateX(-2px); clip-path: inset(30% 0 45% 0); }
+  50% { transform: translateX(2px); clip-path: inset(55% 0 20% 0); }
+  100% { transform: none; clip-path: none; }
+}
+
+/* the font is drawn on an 8 px grid: it is set in multiples of 8 so every pixel lands whole */
+@media (min-width: 900px) {
+  .soon__text { font-size: 32px; }
+  .soon__signal { font-size: 16px; }
+}
+
+@media (max-width: 560px) {
+  .links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .links a { padding: 12px 6px; letter-spacing: 0; }
+  .soon__text { font-size: 24px; letter-spacing: .08em; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
